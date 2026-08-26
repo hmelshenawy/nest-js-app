@@ -50,13 +50,15 @@ export class UsersService {
     const payload = {
       sub: user._id,
       email: user.email,
+      role : user.role,
     };
 
 
     const accessToken =await this.jwtService.signAsync(payload)
     return {
       message: 'Login successful',
-      "accessToken": accessToken
+      "accessToken": accessToken,
+      "role": user.role,
     };
   }
 
