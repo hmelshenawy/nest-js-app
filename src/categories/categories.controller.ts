@@ -26,7 +26,7 @@ export class CategoriesController {
 
   @Get()
   @UseGuards(JwtGuard, RoleGuard)
-  @Roles(UserRole.MERCHENT)
+  @Roles(UserRole.ADMIN)
   findAll(@Query() query) {
     const { page, limit } = query;
     return this.categoriesService.findAll(page, limit);
