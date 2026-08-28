@@ -11,10 +11,14 @@ import { MongoosedbModule } from './mongoosedb/mongoosedb.module';
 import { AuthModule } from './auth/auth.module';
 import { CartModule } from './cart/cart.module';
 import { OrderModule } from './order/order.module';
+import { EventEmitter2, EventEmitterModule } from '@nestjs/event-emitter';
+import { NoticationModule } from './notication/notication.module';
 
 
 @Module({
-  imports: [ConfigModule.forRoot({isGlobal: true,}),  UsersModule, ProductsModule, BrandsModule, CategoriesModule, SubcategoriesModule, MongoosedbModule, AuthModule, CartModule, OrderModule ],
+  imports: [ConfigModule.forRoot({isGlobal: true,}),
+            EventEmitterModule.forRoot(), 
+      UsersModule, ProductsModule, BrandsModule, CategoriesModule, SubcategoriesModule, MongoosedbModule, AuthModule, CartModule, OrderModule, NoticationModule ],
   controllers: [AppController],
   providers: [AppService],
 })

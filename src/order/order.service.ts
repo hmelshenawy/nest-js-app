@@ -1,6 +1,8 @@
-import { BadRequestException, Inject, Injectable, NotFoundException } from '@nestjs/common';
-import mongoose, {  Model } from 'mongoose';
+import { BadRequestException, Inject, Injectable } from '@nestjs/common';
+import { EventEmitter2 } from '@nestjs/event-emitter';
+import mongoose, { Model } from 'mongoose';
 import { CartService } from 'src/cart/cart.service';
+import { OrderCreateEvent } from './order-event.interface';
 
 @Injectable()
 export class OrderService {
@@ -10,6 +12,7 @@ export class OrderService {
         @Inject("DATABASE_CONNECTION")
         private readonly mongooseInstance: mongoose.Mongoose,
         private readonly cartService: CartService,
+        private readonly eventEmitter: EventEmitter2,
     ) { }
 
     async createOrder(userId: string) {
@@ -38,9 +41,19 @@ export class OrderService {
                 totalPrice: cart.totalPrice,
             }
 
-            const order = await this.orderModel.create([orderSnapshot], { session })
-            await this.cartService.clearCart(userId,session)
+            const [order] = await this.orderModel.create([orderSnapshot], { session })
+            await this.cartService.clearCart(userId, session)
             await session.commitTransaction();
+
+            const event: OrderCreateEvent = {
+                orderId: order._id.toString(),
+                userId: userId,
+                totalPrice: order.totalPrice
+            }
+
+            this.eventEmitter.emit("order-created", event)
+
+
             return order
         } catch (error) {
             await session.abortTransaction();
