@@ -12,7 +12,9 @@ export const databaseProviders = [
   useFactory: async (configService: ConfigService) => {
     const uri = await configService.get<string>('DB_URI');
     console.log("connected",uri)
-    return mongoose.connect(uri!);
+    const mongooseInstance = await mongoose.connect(uri!)
+    //return mongoose.connect(uri!);
+    return mongooseInstance;
   },
 }
 ];

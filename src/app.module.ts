@@ -10,10 +10,11 @@ import { SubcategoriesModule } from './subcategories/subcategories.module';
 import { MongoosedbModule } from './mongoosedb/mongoosedb.module';
 import { AuthModule } from './auth/auth.module';
 import { CartModule } from './cart/cart.module';
+import { OrderModule } from './order/order.module';
 
 
 @Module({
-  imports: [ConfigModule.forRoot({isGlobal: true,}),  UsersModule, ProductsModule, BrandsModule, CategoriesModule, SubcategoriesModule, MongoosedbModule, AuthModule, CartModule ],
+  imports: [ConfigModule.forRoot({isGlobal: true,}),  UsersModule, ProductsModule, BrandsModule, CategoriesModule, SubcategoriesModule, MongoosedbModule, AuthModule, CartModule, OrderModule ],
   controllers: [AppController],
   providers: [AppService],
 })

@@ -1,3 +1,8 @@
 {
-    "folder-color.pathColors": []
+    "folder-color.pathColors": [
+        {
+            "folderPath": "nest-js-app\\src\\cart\\",
+            "color": "foldercolorizer.color_afff5f"
+        }
+    ]
 }

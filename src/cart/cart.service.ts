@@ -18,7 +18,10 @@ export class CartService {
 
   async getCartItems(userId: string) {
     const cart = await this.cartModel.findOne({ user: userId })
-    console.log(userId, cart)
+    if (!cart) {
+      throw new NotFoundException("This Cart Is Not found!!")
+    }
+    //console.log(userId, cart)
     return cart;
   }
 
@@ -63,14 +66,14 @@ export class CartService {
     };
   }
 
-  async clearCart(userId: string) {
+  async clearCart(userId: string, session?: mongoose.ClientSession) {
     const cart = await this.cartModel.findOne({ user: userId })
     if (!cart) {
       throw new NotFoundException("Cart Not Found!!")
     }
 
     cart.items = []
-    await this.updateCartTotal(cart)
+    await this.updateCartTotal(cart, session)
     return {
       message: "Cart Cleared!!",
       cart
@@ -131,8 +134,8 @@ export class CartService {
     return total
   }
 
-  private async updateCartTotal(cart) {
+  private async updateCartTotal(cart, session?: mongoose.ClientSession) {
     cart.totalPrice = this.calculateTotalPrice(cart.items);
-    await cart.save();
+    await cart.save({ session });
   }
 }

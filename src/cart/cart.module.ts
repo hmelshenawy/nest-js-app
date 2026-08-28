@@ -9,5 +9,6 @@ import { ProductsModule } from 'src/products/products.module';
   imports: [MongoosedbModule, ProductsModule],
   controllers: [CartController],
   providers: [CartService, ...cartProvider ],
+  exports: [CartService]
 })
 export class CartModule { }
