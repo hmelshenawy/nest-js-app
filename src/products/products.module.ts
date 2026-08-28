@@ -11,5 +11,6 @@ import { BrandsModule } from 'src/brands/brands.module';
   imports: [MongoosedbModule, CategoriesModule, SubcategoriesModule, BrandsModule],
   controllers: [ProductsController],
   providers: [ProductsService, ...productProvider],
+  exports: [ProductsService]
 })
 export class ProductsModule {}
