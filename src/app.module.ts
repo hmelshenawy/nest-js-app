@@ -13,11 +13,13 @@ import { CartModule } from './cart/cart.module';
 import { OrderModule } from './order/order.module';
 import { EventEmitter2, EventEmitterModule } from '@nestjs/event-emitter';
 import { NoticationModule } from './notication/notication.module';
+import { BullModule } from '@nestjs/bullmq';
 
 
 @Module({
   imports: [ConfigModule.forRoot({isGlobal: true,}),
             EventEmitterModule.forRoot(), 
+            BullModule.forRoot({connection:{host: "localhost", port: 6379}}),
       UsersModule, ProductsModule, BrandsModule, CategoriesModule, SubcategoriesModule, MongoosedbModule, AuthModule, CartModule, OrderModule, NoticationModule ],
   controllers: [AppController],
   providers: [AppService],
